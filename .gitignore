@@ -19,3 +19,7 @@ dist/
 # OS / design files
 .DS_Store
 *.psd
+
+# codegraph — graph DB is local build output; basics.md is committed guidance for agents
+.codegraph/*
+!.codegraph/basics.md

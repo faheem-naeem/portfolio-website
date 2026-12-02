@@ -55,3 +55,18 @@ This repository contains a personal developer portfolio for **faheemnaeem.dev**.
 - Work on a feature branch in a separate worktree created from `origin/master` (for example `git fetch origin && git worktree add ../pw-<topic> -b <topic> origin/master`), then open a pull request. The default branch is `master`; never commit directly to it.
 - Never switch branches in the main checkout (other sessions may be using it).
 - `apps/web` deploys automatically from `master` through Workers Builds. Subdomain Workers are deployed manually after merge with `cd apps/<id> && npx wrangler deploy` (see `DEPLOYMENT.md`).
+
+## Codegraph
+
+This repo has a codegraph dependency graph. Read `.codegraph/basics.md` first; it has the command menu and this repo's structure, entrypoints, and health baseline.
+
+Use codegraph instead of blind grep/find when orienting in, modifying, or committing unfamiliar code.
+
+- `codegraph build`: build/refresh the graph (run after pulling).
+- `codegraph where <name>`: find where a symbol is defined and used.
+- `codegraph context <name> -T`: full context (source, deps, callers).
+- `codegraph fn-impact <name> -T`: blast radius before editing.
+- `codegraph impact <file> -T`: what depends on a file.
+- `codegraph diff-impact --staged -T`: impact of staged changes, before committing.
+
+Skip it for non-code files, trivial edits, or when you already have enough context.
